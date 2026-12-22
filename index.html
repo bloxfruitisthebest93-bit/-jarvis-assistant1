@@ -279,3 +279,30 @@ if('speechSynthesis' in window) speechSynthesis.getVoices();
 </script>
 </body>
 </html>
+// JARVIS VERSION 3 - MEMORY SYSTEM
+const JarvisMemory = {
+  save(key, value) {
+    try {
+      localStorage.setItem('jarvis_' + key, value);
+      return 'Memory saved, sir.';
+    } catch (error) {
+      return 'I could not save that memory, sir.';
+    }
+  },
+
+  recall(key) {
+    try {
+      return localStorage.getItem('jarvis_' + key);
+    } catch (error) {
+      return null;
+    }
+  },
+
+  remember(text) {
+    return this.save('notes', text);
+  },
+
+  getNotes() {
+    return this.recall('notes') || 'No memories saved yet, sir.';
+  }
+};
