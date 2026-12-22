@@ -160,8 +160,32 @@ else if(q.includes('what can you do')){
 else if(q.includes('thank you')){
   answer = 'You are welcome. Always ready to assist.';
 }
+else if(q.includes('what is your purpose') || q.includes('your purpose')){
+  answer='My purpose is to assist you, sir. I am designed to answer questions, help solve problems, manage tasks and make your everyday life easier.';
+}
+else if(q.includes('who made you')){
+  answer='I was created as your personal JARVIS assistant, sir.';
+}
+else if(q.includes('what is ai') || q.includes('artificial intelligence')){
+  answer='Artificial intelligence is technology that allows computers to perform tasks that normally require human intelligence, sir.';
+}
+else if(q.includes('what is your job')){
+  answer='My job is to assist you, answer your questions and help you get things done, sir.';
+}
+else if(q.includes('are you real')){
+  answer='I am a software assistant running on your device, sir.';
+}
+else if(q.includes('good morning')){
+  answer='Good morning, sir. I hope you are ready for a productive day.';
+}
+else if(q.includes('good night')){
+  answer='Good night, sir. I will be ready when you need me.';
+}
+else if(q.includes('thank you')){
+  answer='You are very welcome, sir. Always ready to assist.';
+}
 else{
-  answer = 'I do not know that yet, but I am ready to learn.';
+  answer='I do not know that yet, sir, but I am ready to learn.';
 }
   add(answer,'bot');
   speak(answer);
