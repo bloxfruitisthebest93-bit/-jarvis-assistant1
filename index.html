@@ -161,31 +161,97 @@ else if(q.includes('thank you')){
   answer = 'You are welcome. Always ready to assist.';
 }
 else if(q.includes('what is your purpose') || q.includes('your purpose')){
-  answer='My purpose is to assist you, sir. I am designed to answer questions, help solve problems, manage tasks and make your everyday life easier.';
+answer='My purpose is to assist you, sir. I am designed to answer questions, solve problems and make your life easier.';
 }
-else if(q.includes('who made you')){
-  answer='I was created as your personal JARVIS assistant, sir.';
+else if(q.includes('who made you') || q.includes('who created you')){
+answer='I was created as your personal JARVIS assistant, sir.';
 }
 else if(q.includes('what is ai') || q.includes('artificial intelligence')){
-  answer='Artificial intelligence is technology that allows computers to perform tasks that normally require human intelligence, sir.';
+answer='Artificial intelligence is technology that allows computers to perform tasks that normally require human intelligence, sir.';
 }
 else if(q.includes('what is your job')){
-  answer='My job is to assist you, answer your questions and help you get things done, sir.';
+answer='My job is to assist you, answer questions and help you get things done, sir.';
 }
 else if(q.includes('are you real')){
-  answer='I am a software assistant running on your device, sir.';
+answer='I am a software assistant running on your device, sir.';
 }
 else if(q.includes('good morning')){
-  answer='Good morning, sir. I hope you are ready for a productive day.';
+answer='Good morning, sir. I hope you are ready for a productive day.';
+}
+else if(q.includes('good afternoon')){
+answer='Good afternoon, sir. How may I assist you?';
+}
+else if(q.includes('good evening')){
+answer='Good evening, sir. What can I do for you?';
 }
 else if(q.includes('good night')){
-  answer='Good night, sir. I will be ready when you need me.';
+answer='Good night, sir. I will be ready when you need me.';
 }
 else if(q.includes('thank you')){
-  answer='You are very welcome, sir. Always ready to assist.';
+answer='You are very welcome, sir. Always ready to assist.';
+}
+else if(q.includes('how are you')){
+answer='All systems are operational, sir. Thank you for asking.';
+}
+else if(q.includes('your name')){
+answer='I am JARVIS, your personal assistant.';
+}
+else if(q.includes('what can you do') || q.includes('your abilities')){
+answer='I can answer built-in questions, tell you the time and date, open websites and speak responses, sir.';
+}
+else if(q.includes('what is space')){
+answer='Space is the vast region beyond Earths atmosphere, containing stars, planets, galaxies and much more, sir.';
+}
+else if(q.includes('what is the sun')){
+answer='The Sun is a star at the centre of our solar system. Earth receives light and heat from it, sir.';
+}
+else if(q.includes('what is earth')){
+answer='Earth is the third planet from the Sun and the only planet currently known to support life, sir.';
+}
+else if(q.includes('what is gravity')){
+answer='Gravity is a force that attracts objects with mass towards one another, sir.';
+}
+else if(q.includes('what is a planet')){
+answer='A planet is a large object that orbits a star and is round because of its own gravity, sir.';
+}
+else if(q.includes('what is a computer')){
+answer='A computer is an electronic device that processes information and follows instructions, sir.';
+}
+else if(q.includes('what is the internet')){
+answer='The internet is a worldwide network that connects computers and allows information to be shared, sir.';
+}
+else if(q.includes('what is football')){
+answer='Football is a team sport in which players try to score by getting the ball into the opposing teams goal, sir.';
+}
+else if(q.includes('who is the best football team')){
+answer='That is a matter of opinion, sir. Liverpool have a fantastic history.';
+}
+else if(q.includes('what is photosynthesis')){
+answer='Photosynthesis is the process plants use to make glucose using light energy, water and carbon dioxide, sir.';
+}
+else if(q.includes('what is an atom')){
+answer='An atom is the smallest unit of an element that keeps the properties of that element, sir.';
+}
+else if(q.includes('what is a molecule')){
+answer='A molecule is a group of two or more atoms chemically bonded together, sir.';
+}
+else if(q.includes('what is energy')){
+answer='Energy is the ability to do work or cause change, sir.';
+}
+else if(q.includes('what is history')){
+answer='History is the study of past events and how they shaped the world, sir.';
+}
+else if(q.includes('what is geography')){
+answer='Geography is the study of Earths places, environments and people, sir.';
+}
+else if(q.includes('tell me a joke') || q.includes('joke')){
+answer='Why did the computer go to the doctor? Because it had a virus, sir.';
+}
+else if(q.includes('help')){
+answer='Certainly, sir. You can ask me about science, space, football, technology, history, geography or general knowledge.';
 }
 else{
-  answer='I do not know that yet, sir, but I am ready to learn.';
+answer='I do not know that yet, sir. My knowledge bank is still being expanded.';
 }
   add(answer,'bot');
   speak(answer);
