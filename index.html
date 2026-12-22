@@ -87,18 +87,73 @@ function speak(text){
   speechSynthesis.speak(u);
 }
 function reply(raw){
-  const q=raw.trim().toLowerCase();let answer='';
-  if(!q)return;
-  if(/\b(hello|hi|hey)\b/.test(q)) answer='Hello. How can I help you?';
-  else if(q.includes('time')) answer='The time on your device is '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'.';
-  else if(q.includes('date') || q.includes('today')) answer='Today is '+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'.';
-  else if(q.includes('joke')) answer='Why did the computer go to the doctor? Because it had a virus.';
-  else if(q.includes('youtube')){answer='Opening YouTube.';window.open('https://www.youtube.com','_blank');}
-  else if(q.includes('google')){answer='Opening Google.';window.open('https://www.google.com','_blank');}
-  else if(q.includes('help')) answer='Try asking for the time or date, ask for a joke, or say open YouTube or open Google. This starter version uses simple built-in commands.';
-  else if(q.includes('your name')) answer='I am JARVIS, your personal assistant.';
-  else answer='I can help with simple built-in commands at the moment. This completely free starter does not use an online AI service. Try saying “help”.';
-  add(answer,'bot');speak(answer);
+  const q = raw.trim().toLowerCase();
+  if(!q) return;
+
+  const memoryKey = 'jarvisMemory';
+  let memories = JSON.parse(localStorage.getItem(memoryKey) || '{}');
+  let answer = '';
+
+  // Remember information
+  const rememberMatch = raw.match(/^remember(?: that)? (.+)$/i);
+
+  if(rememberMatch){
+    const note = rememberMatch[1].trim();
+    memories.notes = memories.notes || [];
+    memories.notes.push(note);
+    localStorage.setItem(memoryKey, JSON.stringify(memories));
+    answer = 'Understood. I have saved that to my memory.';
+  }
+
+  // Recall memories
+  else if(q.includes('what do you remember') || q.includes('show my memories')){
+    answer = memories.notes && memories.notes.length
+      ? 'Here is what I remember: ' + memories.notes.join('. ')
+      : 'My memory is currently empty.';
+  }
+
+  // Forget memories
+  else if(q === 'forget everything' || q === 'clear my memory'){
+    localStorage.removeItem(memoryKey);
+    answer = 'My saved memory has been cleared.';
+  }
+
+  // Time and date
+  else if(q.includes('time')){
+    answer = 'The time is ' + new Date().toLocaleTimeString('en-GB');
+  }
+  else if(q.includes('date') || q.includes('today')){
+    answer = 'Today is ' + new Date().toLocaleDateString('en-GB');
+  }
+
+  // Greetings
+  else if(/\b(hello|hi|hey)\b/.test(q)){
+    answer = 'Hello. JARVIS is ready.';
+  }
+
+  // Websites
+  else if(q.includes('youtube')){
+    answer = 'Opening YouTube.';
+    window.open('https://www.youtube.com','_blank');
+  }
+  else if(q.includes('google')){
+    answer = 'Opening Google.';
+    window.open('https://www.google.com','_blank');
+  }
+
+  // Personality
+  else if(q.includes('your name')){
+    answer = 'I am JARVIS, your personal assistant.';
+  }
+  else if(q.includes('help')){
+    answer = 'You can ask me the time, date, open websites, remember information and recall memories.';
+  }
+  else{
+    answer = 'I do not know how to do that yet, but I am ready to learn.';
+  }
+
+  add(answer,'bot');
+  speak(answer);
 }
 function send(){const v=input.value.trim();if(!v)return;add(v,'you');input.value='';reply(v);}
 document.getElementById('send').addEventListener('click',send);
