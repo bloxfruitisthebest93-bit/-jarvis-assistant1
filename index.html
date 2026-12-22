@@ -148,10 +148,21 @@ function reply(raw){
   else if(q.includes('help')){
     answer = 'You can ask me the time, date, open websites, remember information and recall memories.';
   }
-  else{
-    answer = 'I do not know how to do that yet, but I am ready to learn.';
-  }
-
+  else if(q.includes('who are you')){
+  answer = 'I am JARVIS, your personal AI assistant.';
+}
+else if(q.includes('how are you')){
+  answer = 'All systems are operational. I am ready to assist.';
+}
+else if(q.includes('what can you do')){
+  answer = 'I can remember information, recall memories, tell the time and date, and open websites.';
+}
+else if(q.includes('thank you')){
+  answer = 'You are welcome. Always ready to assist.';
+}
+else{
+  answer = 'I do not know that yet, but I am ready to learn.';
+}
   add(answer,'bot');
   speak(answer);
 }
